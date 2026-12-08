@@ -1,0 +1,43 @@
+:root {
+    /* Colores principales */
+    --color-background: #1E293B;
+    --color-text: #F1F5F9;
+    --color-primary: #2457A6;
+
+    /* Colores secundarios */
+    --color-surface: #334155;
+    --color-text-secondary: #CBD5E1;
+    --color-border: #64748B;
+
+    /* Colores semánticos */
+    --color-success: #4ADE80;
+    --color-error: #F87171;
+    --color-warning: #F4B942;
+
+    /* Tipografía */
+    --font-family: "Inter", Arial, sans-serif;
+    --font-small: 14px;
+    --font-body: 16px;
+    --font-subtitle: 22px;
+    --font-title: 28px;
+
+    /* Espaciado */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+
+    /* Bordes redondeados */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Componentes */
+    --button-height: 52px;
+
+    /* Dimensiones de referencia */
+    --mobile-width: 402px;
+    --mobile-height: 874px;
+}
