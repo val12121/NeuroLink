@@ -220,3 +220,344 @@ a.btn {
     color: var(--color-muted);
     text-align: center;
 }
+
+/* =========================
+   DASHBOARD
+   ========================= */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+
+    padding-bottom: 120px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    font-size: var(--font-subtitle);
+    font-weight: 700;
+}
+
+.header-brand img {
+    width: 40px;
+    height: 40px;
+}
+
+.accent {
+    color: var(--color-accent);
+}
+
+.dashboard-greeting h1 {
+    margin-bottom: var(--space-xs);
+}
+
+.prosthesis-card {
+    gap: var(--space-md);
+}
+
+.prosthesis-image {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+
+/* Accesos rápidos */
+
+.quick-access {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.quick-access h2 {
+    font-size: var(--font-subtitle);
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+}
+
+.quick-card {
+    text-decoration: none;
+    color: var(--color-text);
+    padding: var(--space-md);
+}
+
+.quick-card h3 {
+    font-size: var(--font-small);
+}
+
+.quick-card p {
+    font-size: var(--font-small);
+}
+
+.quick-icon {
+    font-size: 28px;
+    color: var(--color-accent);
+}
+
+
+/* Información de seguridad */
+
+.safety-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+}
+
+.safety-card h3 {
+    font-size: var(--font-body);
+}
+
+.safety-card p {
+    font-size: var(--font-small);
+}
+
+.safety-icon {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    color: var(--color-success);
+    background: var(--color-background);
+    font-size: 24px;
+}
+
+/* =========================
+   ENTRENAMIENTO
+   ========================= */
+
+.training-screen {
+    gap: var(--space-md);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.simulation-label {
+    color: var(--color-accent);
+    font-size: 12px;
+}
+
+.virtual-hand-card {
+    gap: var(--space-md);
+}
+
+#virtual-hand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 210px;
+}
+
+#virtual-hand svg {
+    width: 100%;
+    max-width: 220px;
+    height: 210px;
+}
+
+.hand-status {
+    text-align: center;
+    font-size: var(--font-small);
+}
+
+.grip-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.grip-section h2 {
+    font-size: var(--font-body);
+}
+
+.grip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-sm);
+}
+
+.signal-panel {
+    min-width: 0;
+    gap: var(--space-md);
+}
+
+.signal-panel legend {
+    padding: 0 var(--space-sm);
+    font-size: var(--font-small);
+    font-weight: 600;
+}
+
+.training-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+/* =========================
+   PANTALLA DE ACTIVIDAD
+   ========================= */
+
+.activity-screen {
+    gap: var(--space-lg);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+}
+
+.stat-card {
+    padding: var(--space-md);
+    gap: var(--space-sm);
+}
+
+.stat-card > span {
+    font-size: 24px;
+    color: var(--color-accent);
+}
+
+.stat-card strong {
+    font-size: var(--font-title);
+    overflow-wrap: anywhere;
+}
+
+.stat-card p {
+    font-size: var(--font-small);
+}
+
+
+/* Gráfico semanal */
+
+.weekly-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--space-xs);
+
+    margin-top: var(--space-md);
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.chart-track {
+    display: flex;
+    align-items: flex-end;
+
+    width: 100%;
+    height: 110px;
+
+    background: var(--color-background);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.chart-bar {
+    width: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+}
+
+.chart-column:last-child .chart-bar {
+    background: var(--color-accent);
+}
+
+.chart-value {
+    font-size: var(--font-small);
+    font-weight: 600;
+}
+
+.chart-day {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+
+/* Distribución de agarres */
+
+.grip-distribution {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.distribution-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.distribution-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-small);
+}
+
+
+/* Historial */
+
+.history-section,
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.history-section h2 {
+    font-size: var(--font-subtitle);
+}
+
+.history-item {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-md);
+}
+
+.history-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.history-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    flex: 1;
+    min-width: 0;
+}
+
+.history-content h3 {
+    font-size: var(--font-body);
+}
+
+.history-content p {
+    font-size: var(--font-small);
+}

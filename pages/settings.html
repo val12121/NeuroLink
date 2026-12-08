@@ -1,0 +1,22 @@
+<button id="logout" class="btn btn-secondary">
+    Cerrar sesión
+</button>
+
+<script>
+    document.getElementById("logout")
+        .addEventListener("click", () => {
+
+            [
+                "neurolink-user",
+                "neurolink-consent",
+                "neurolink-active",
+                "neurolink-connected",
+                "neurolink-blocked",
+                "neurolink-history"
+
+            ].forEach(key => sessionStorage.removeItem(key));
+
+            window.location.replace("../index.html");
+
+        });
+</script>

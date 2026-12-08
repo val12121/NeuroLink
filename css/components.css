@@ -256,3 +256,326 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
+
+/* =========================
+   BOTÓN DE PERFIL
+   ========================= */
+
+.profile-button {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* =========================
+   INDICADOR DE ESTADO
+   ========================= */
+
+.device-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    font-size: var(--font-small);
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.device-status[data-state="disconnected"] {
+    color: var(--color-warning);
+}
+
+.device-status[data-state="connecting"] {
+    color: var(--color-accent);
+}
+
+.device-status[data-state="connected"] {
+    color: var(--color-success);
+}
+
+.device-status[data-state="blocked"] {
+    color: var(--color-error);
+}
+
+
+/* =========================
+   NAVEGACIÓN INFERIOR
+   ========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: var(--mobile-width);
+
+    padding: var(--space-sm);
+    padding-bottom: calc(
+        var(--space-md) + env(safe-area-inset-bottom, 0px)
+    );
+
+    background: var(--color-background);
+    border-top: 1px solid var(--color-border);
+
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+
+    min-height: 56px;
+
+    color: var(--color-muted);
+    text-decoration: none;
+    font-size: 12px;
+
+    border-radius: var(--radius-md);
+}
+
+.nav-item svg {
+    width: 24px;
+    height: 24px;
+}
+
+.nav-item[aria-current="page"] {
+    color: var(--color-accent);
+    background: var(--color-surface);
+    font-weight: 600;
+}
+
+.nav-item:focus-visible,
+.profile-button:focus-visible,
+.quick-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* =========================
+   SELECTOR DE AGARRES
+   ========================= */
+
+.grip-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    min-height: 88px;
+    padding: var(--space-sm);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-family);
+    font-size: var(--font-small);
+
+    cursor: pointer;
+}
+
+.grip-button span {
+    font-size: 28px;
+}
+
+.grip-button[aria-pressed="true"] {
+    background: var(--color-primary);
+    border: 2px solid var(--color-accent);
+    color: var(--color-white);
+}
+
+.grip-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.grip-button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   RADIO BUTTON
+   ========================= */
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+
+    min-height: 44px;
+    font-size: var(--font-small);
+
+    cursor: pointer;
+}
+
+.radio-option input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+}
+
+
+/* =========================
+   MENSAJES DE FEEDBACK
+   ========================= */
+
+.feedback-message:not(:empty) {
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-small);
+    line-height: 1.5;
+}
+
+.feedback-message[data-type="error"] {
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.feedback-message[data-type="success"] {
+    color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.feedback-message[data-type="warning"] {
+    color: var(--color-warning);
+    border-color: var(--color-warning);
+}
+
+
+/* =========================
+   VENTANA DE CONFIRMACIÓN
+   ========================= */
+
+.confirmation-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: calc(100% - 48px);
+    max-width: 354px;
+
+    padding: var(--space-lg);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.confirmation-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.confirmation-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.confirmation-dialog h2 {
+    font-size: var(--font-subtitle);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================
+   BARRA DE PROGRESO
+   ========================= */
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+
+    background: var(--color-background);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--color-accent);
+    border-radius: 20px;
+}
+
+
+/* =========================
+   INDICADORES DE RESULTADO
+   ========================= */
+
+.result-label {
+    font-size: var(--font-small);
+    font-weight: 600;
+}
+
+.result-label[data-result="completed"] {
+    color: var(--color-success);
+}
+
+.result-label[data-result="failed"] {
+    color: var(--color-warning);
+}
+
+.result-label[data-result="blocked"] {
+    color: var(--color-error);
+}
+
+
+/* =========================
+   ESTADO VACÍO
+   ========================= */
+
+.empty-state {
+    text-align: center;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.empty-state h3 {
+    font-size: var(--font-subtitle);
+}
+
+.empty-state p {
+    font-size: var(--font-small);
+}
+
+.empty-icon {
+    font-size: 36px;
+    color: var(--color-accent);
+}

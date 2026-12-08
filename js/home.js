@@ -1,27 +1,169 @@
-const storedUser = sessionStorage.getItem("neurolink-user");
+const storedUser =
+    sessionStorage.getItem("neurolink-user");
 
 if (!storedUser) {
 
     window.location.replace("../index.html");
 
+} else if (!sessionStorage.getItem("neurolink-consent")) {
+
+    window.location.replace("consent.html");
+
 } else {
 
     const user = JSON.parse(storedUser);
 
-    const greeting = document.getElementById("user-greeting");
+    const greeting =
+        document.getElementById("user-greeting");
+
+    const profileInitial =
+        document.getElementById("profile-initial");
+
+    const deviceStatus =
+        document.getElementById("device-status");
+
+    const connectionText =
+        document.getElementById("connection-text");
+
+    const controlStatus =
+        document.getElementById("control-status");
+
+    const connectButton =
+        document.getElementById("connect-button");
+
+    const feedback =
+        document.getElementById("device-feedback");
+
 
     greeting.textContent = `Hola, ${user.name}`;
 
-    const logoutButton = document.getElementById("logout");
+    profileInitial.textContent =
+        user.name.charAt(0).toUpperCase();
 
-    logoutButton.addEventListener("click", () => {
 
-        sessionStorage.removeItem("neurolink-user");
-        sessionStorage.removeItem("neurolink-consent");
-        sessionStorage.removeItem("neurolink-active");
+    // Actualizar la interfaz
 
-        window.location.replace("../index.html");
+    function renderDevice() {
+
+        const hasConsent = NeuroDevice.hasConsent();
+        const connected = NeuroDevice.isConnected();
+
+        if (!hasConsent) {
+
+            NeuroDevice.disconnect();
+
+            deviceStatus.dataset.state = "blocked";
+
+            connectionText.textContent =
+                "Consentimiento no concedido";
+
+            connectButton.textContent =
+                "Revisar consentimiento";
+
+        } else if (connected) {
+
+            deviceStatus.dataset.state = "connected";
+
+            connectionText.textContent =
+                "Implante conectado";
+
+            connectButton.textContent =
+                "Desconectar implante";
+
+        } else {
+
+            deviceStatus.dataset.state = "disconnected";
+
+            connectionText.textContent =
+                "Implante desconectado";
+
+            connectButton.textContent =
+                "Conectar implante";
+
+        }
+
+        controlStatus.textContent =
+            NeuroDevice.isActive()
+                ? "Control neuronal activado"
+                : "Control neuronal desactivado";
+
+    }
+
+
+    // Gestionar conexión y desconexión
+
+    connectButton.addEventListener("click", async () => {
+
+        feedback.textContent = "";
+
+        if (!NeuroDevice.hasConsent()) {
+
+            window.location.href = "consent.html";
+
+            return;
+        }
+
+        if (NeuroDevice.isConnected()) {
+
+            NeuroDevice.disconnect();
+
+            feedback.textContent =
+                "El implante se ha desconectado.";
+
+            renderDevice();
+
+            return;
+        }
+
+
+        // Estado de carga
+
+        connectButton.disabled = true;
+
+        connectButton.textContent = "Conectando...";
+
+        deviceStatus.dataset.state = "connecting";
+
+        connectionText.textContent =
+            "Estableciendo conexión...";
+
+
+        // Simular conexión
+
+        try {
+
+            const success = await NeuroDevice.connect();
+
+            if (success) {
+
+                feedback.textContent =
+                    "Conexión establecida. El movimiento sigue desactivado.";
+
+            } else {
+
+                feedback.textContent =
+                    "No se ha podido establecer la conexión.";
+
+            }
+
+        } catch (error) {
+
+            NeuroDevice.disconnect();
+
+            feedback.textContent =
+                "Error de conexión. Inténtalo de nuevo.";
+
+        } finally {
+
+            connectButton.disabled = false;
+
+            renderDevice();
+
+        }
 
     });
+
+
+    renderDevice();
 
 }

@@ -61,9 +61,9 @@ if (!storedUser) {
             "neurolink-active",
             "false"
         );
-
+        sessionStorage.setItem("neurolink-connected", "false");
+        sessionStorage.removeItem("neurolink-blocked");
+        
         window.location.replace("home.html");
-
     });
-
 }

@@ -81,6 +81,9 @@ if (loginForm) {
 
         sessionStorage.removeItem("neurolink-consent");
         sessionStorage.removeItem("neurolink-active");
+        sessionStorage.removeItem("neurolink-connected");
+        sessionStorage.removeItem("neurolink-blocked");
+        sessionStorage.removeItem("neurolink-history");
 
         window.location.href = "consent.html"
 

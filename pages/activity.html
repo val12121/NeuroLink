@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NeuroLink - Actividad</title>
+
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <script src="../js/navigation.js" defer></script>
+    <script src="../js/history.js" defer></script>
+    <script src="../js/activity.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="app dashboard activity-screen">
+
+        <header>
+
+            <h1>Tu actividad</h1>
+
+            <p>Cada pequeño avance cuenta.</p>
+
+        </header>
+
+
+        <!-- Estadísticas principales -->
+
+        <section class="stats-grid"
+                 aria-label="Resumen de actividad">
+
+            <article class="card stat-card">
+
+                <span aria-hidden="true">✋</span>
+
+                <strong id="today-count">0</strong>
+
+                <p>Ejercicios hoy</p>
+
+            </article>
+
+            <article class="card stat-card">
+
+                <span aria-hidden="true">▥</span>
+
+                <strong id="total-count">0</strong>
+
+                <p>Ejercicios totales</p>
+
+            </article>
+
+            <article class="card stat-card">
+
+                <span aria-hidden="true">◎</span>
+
+                <strong id="success-rate">—</strong>
+
+                <p>Tasa de éxito</p>
+
+            </article>
+
+            <article class="card stat-card">
+
+                <span aria-hidden="true">★</span>
+
+                <strong id="favorite-grip">—</strong>
+
+                <p>Agarre más usado</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- Gráfico semanal -->
+
+        <section class="card">
+
+            <h2 class="card-title">
+                Actividad semanal
+            </h2>
+
+            <p class="card-description">
+
+                Ejercicios completados durante
+                los últimos 7 días.
+
+            </p>
+
+            <div id="weekly-chart"
+                 class="weekly-chart"
+                 role="list"
+                 aria-label="Actividad de los últimos siete días">
+
+            </div>
+
+        </section>
+
+
+        <!-- Distribución de agarres -->
+
+        <section class="card">
+
+            <h2 class="card-title">
+                Distribución de agarres
+            </h2>
+
+            <div id="grip-distribution"
+                 class="grip-distribution">
+
+            </div>
+
+        </section>
+
+
+        <!-- Historial -->
+
+        <section class="history-section">
+
+            <h2>Historial de ejercicios</h2>
+
+            <div class="form-group">
+
+                <label for="history-filter"
+                       class="form-label">
+
+                    Filtrar resultados
+
+                </label>
+
+                <select id="history-filter"
+                        class="form-input">
+
+                    <option value="all">
+                        Todos los ejercicios
+                    </option>
+
+                    <option value="completed">
+                        Completados
+                    </option>
+
+                    <option value="failed">
+                        Fallidos
+                    </option>
+
+                    <option value="blocked">
+                        Bloqueados
+                    </option>
+
+                </select>
+
+            </div>
+
+            <p id="history-summary"
+               class="card-description"
+               role="status"></p>
+
+            <div id="history-list"
+                 class="history-list">
+
+            </div>
+
+        </section>
+
+
+        <p class="prototype-note">
+
+            Los datos corresponden a ejercicios
+            simulados, no a mediciones clínicas.
+
+        </p>
+
+    </main>
+
+
+    <nav id="bottom-navigation"
+         aria-label="Navegación principal"></nav>
+
+</body>
+
+</html>

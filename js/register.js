@@ -86,6 +86,9 @@ registerForm.addEventListener("submit", (event) => {
 
     sessionStorage.removeItem("neurolink-consent");
     sessionStorage.removeItem("neurolink-active");
+    sessionStorage.removeItem("neurolink-connected");
+    sessionStorage.removeItem("neurolink-blocked");
+    sessionStorage.removeItem("neurolink-history");
 
 
     // Solicitar consentimiento

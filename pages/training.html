@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NeuroLink - Entrenamiento</title>
+
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <script src="../js/history.js" defer></script>
+    <script src="../js/device.js" defer></script>
+    <script src="../js/navigation.js" defer></script>
+    <script src="../js/hand.js" defer></script>
+    <script src="../js/training.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="app dashboard training-screen">
+
+        <header>
+
+            <h1>Entrenamiento</h1>
+
+            <p>Practica el control de tu prótesis.</p>
+
+        </header>
+
+
+        <!-- Estado del implante -->
+
+        <div id="training-status"
+             class="device-status"
+             data-state="disconnected"
+             role="status">
+
+            <span class="status-dot"
+                  aria-hidden="true"></span>
+
+            <span id="training-status-text">
+                Implante desconectado
+            </span>
+
+        </div>
+
+
+        <!-- Mano virtual -->
+
+        <section class="card virtual-hand-card">
+
+            <div class="section-header">
+
+                <h2 class="card-title">Mano virtual</h2>
+
+                <span class="simulation-label">
+                    Simulación
+                </span>
+
+            </div>
+
+            <div id="virtual-hand"
+                 role="img"
+                 aria-label="Mano virtual abierta">
+            </div>
+
+            <p id="hand-status"
+               class="hand-status"
+               role="status">
+
+                Movimiento desactivado
+
+            </p>
+
+        </section>
+
+
+        <!-- Selección del agarre -->
+
+        <section class="grip-section">
+
+            <h2>Selecciona un agarre</h2>
+
+            <div class="grip-grid"
+                 role="group"
+                 aria-label="Tipos de agarre">
+
+                <button class="grip-button"
+                        data-grip="pinza"
+                        aria-pressed="true">
+
+                    <span aria-hidden="true">🤏</span>
+                    Pinza
+
+                </button>
+
+                <button class="grip-button"
+                        data-grip="puno"
+                        aria-pressed="false">
+
+                    <span aria-hidden="true">✊</span>
+                    Puño
+
+                </button>
+
+                <button class="grip-button"
+                        data-grip="llave"
+                        aria-pressed="false">
+
+                    <span aria-hidden="true">🔑</span>
+                    Llave
+
+                </button>
+
+            </div>
+
+            <p id="grip-description"
+               class="card-description">
+
+                Ideal para recoger objetos pequeños.
+
+            </p>
+
+        </section>
+
+
+        <!-- Panel de simulación -->
+
+        <fieldset class="card signal-panel">
+
+            <legend>Señal neuronal simulada</legend>
+
+            <label class="radio-option">
+
+                <input type="radio"
+                       name="signal"
+                       value="clear"
+                       checked>
+
+                Señal clara
+
+            </label>
+
+            <label class="radio-option">
+
+                <input type="radio"
+                       name="signal"
+                       value="ambiguous">
+
+                Señal ambigua
+
+            </label>
+
+            <label class="radio-option">
+
+                <input type="radio"
+                       name="signal"
+                       value="failed-grip">
+
+                Objeto no agarrado
+
+            </label>
+
+        </fieldset>
+
+
+        <!-- Feedback del sistema -->
+
+        <div id="training-feedback"
+             class="feedback-message"
+             role="alert"></div>
+
+
+        <!-- Acciones -->
+
+        <section class="training-actions">
+
+            <button id="action-button"
+                    class="btn btn-primary">
+
+                Activar control
+
+            </button>
+
+            <button id="stop-button"
+                    class="btn btn-danger">
+
+                Desactivar control
+
+            </button>
+
+            <a href="home.html"
+               id="connection-link"
+               class="btn btn-secondary"
+               hidden>
+
+                Volver a conexión del implante
+
+            </a>
+
+        </section>
+
+
+        <p class="prototype-note">
+
+            Entrenamiento simulado.
+            No controla ningún dispositivo físico.
+
+        </p>
+
+    </main>
+
+
+    <!-- Confirmación de activación -->
+
+    <dialog id="activation-dialog"
+            class="confirmation-dialog"
+            aria-labelledby="dialog-title">
+
+        <h2 id="dialog-title">Activar control neuronal</h2>
+
+        <p>
+
+            ¿Deseas habilitar el movimiento simulado?
+            La mano solo ejecutará movimientos cuando
+            indiques una intención motora.
+
+        </p>
+
+        <button id="confirm-activation"
+                class="btn btn-primary">
+
+            Confirmar activación
+
+        </button>
+
+        <button id="cancel-activation"
+                class="btn btn-secondary"
+                autofocus>
+
+            Cancelar
+
+        </button>
+
+    </dialog>
+
+
+    <nav id="bottom-navigation"
+         aria-label="Navegación principal"></nav>
+
+</body>
+
+</html>
