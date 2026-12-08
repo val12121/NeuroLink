@@ -1,0 +1,258 @@
+/* =========================
+   BOTONES
+   ========================= */
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    width: 100%;
+    min-height: var(--button-height);
+    padding: var(--space-md);
+
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    font-weight: 600;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+/* Botón primario */
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+/* Botón secundario */
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text);
+    border-color: var(--color-text);
+}
+
+/* Botón de seguridad */
+
+.btn-danger {
+    background-color: #B42318;
+    color: #FFFFFF;
+}
+
+/* Botón deshabilitado */
+
+.btn:disabled {
+    background-color: var(--color-surface);
+    color: #94A3B8;
+    border-color: transparent;
+    cursor: not-allowed;
+}
+
+/* Microinteracciones */
+
+.btn:not(:disabled):hover {
+    filter: brightness(1.15);
+}
+
+.btn:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+/* Accesibilidad: movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+
+    .btn:not(:disabled):active {
+        transform: none;
+    }
+}
+
+/* =========================
+   CAMPOS DE TEXTO
+   ========================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.form-label {
+    font-size: var(--font-small);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-input {
+    width: 100%;
+    min-height: var(--button-height);
+    padding: var(--space-md);
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.form-input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.form-input:focus {
+    outline: 2px solid #93C5FD;
+    outline-offset: 2px;
+}
+
+.form-input[aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+}
+
+.form-error {
+    color: var(--color-error);
+    font-size: var(--font-small);
+}
+
+/* =========================
+   TARJETAS
+   ========================= */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+
+    background-color: var(--color-surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.card-title {
+    font-size: var(--font-subtitle);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.card-description {
+    font-size: var(--font-small);
+    color: var(--color-text-secondary);
+
+
+}
+
+/* Botón de Google */
+
+.btn-google {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    border-color: #DADCE0;
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Enlaces */
+
+.text-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.text-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* =========================
+   CAMPO DE CONTRASEÑA
+   ========================= */
+
+.password-container {
+    position: relative;
+}
+
+.password-container .form-input {
+    padding-right: 100px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: var(--space-sm);
+    transform: translateY(-50%);
+
+    min-height: 44px;
+    min-width: 80px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--color-accent);
+    font-family: var(--font-family);
+    font-size: var(--font-small);
+
+    cursor: pointer;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+}
+
+/* =========================
+   CHECKBOX
+   ========================= */
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+
+    padding: var(--space-md);
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-small);
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    accent-color: var(--color-primary);
+
+    cursor: pointer;
+}
+
+.checkbox-group:focus-within {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}

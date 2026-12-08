@@ -40,4 +40,14 @@
     /* Dimensiones de referencia */
     --mobile-width: 402px;
     --mobile-height: 874px;
+
+    /* Identidad visual */
+    --color-accent: #93C5FD;
+    --color-white: #FFFFFF;
+    --color-black: #1F1F1F;
+    --color-muted: #94A3B8;
+
+    /* Marca */
+    --font-brand: 42px;
+    --logo-size: 140px;
 }

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NeuroLink - Consentimiento informado</title>
+
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <script src="../js/consent.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="app consent-screen">
+
+        <header class="auth-brand">
+
+            <img src="../assets/images/logo.svg"
+                 class="auth-logo"
+                 alt="">
+
+            <h1>Tú tienes el control</h1>
+
+            <p>
+                Antes de comenzar, conoce cómo funciona
+                NeuroLink y cuáles son tus derechos.
+            </p>
+
+        </header>
+
+        <section class="consent-information"
+                 aria-label="Información del consentimiento">
+
+            <article class="card">
+
+                <h2 class="card-title">
+                    Control voluntario
+                </h2>
+
+                <p class="card-description">
+                    El sistema está diseñado para responder
+                    únicamente a tus intenciones de movimiento.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h2 class="card-title">
+                    Seguridad
+                </h2>
+
+                <p class="card-description">
+                    Si una señal no es suficientemente clara,
+                    el sistema bloqueará el movimiento.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h2 class="card-title">
+                    Tu decisión
+                </h2>
+
+                <p class="card-description">
+                    Puedes desactivar el control neuronal
+                    y retirar tu consentimiento en cualquier
+                    momento.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h2 class="card-title">
+                    Privacidad
+                </h2>
+
+                <p class="card-description">
+                    Este prototipo no recoge señales neuronales
+                    reales ni información médica.
+                </p>
+
+            </article>
+
+        </section>
+
+        <section class="consent-actions">
+
+            <label class="checkbox-group">
+
+                <input type="checkbox" id="accept-consent">
+
+                <span>
+                    He leído la información y acepto
+                    voluntariamente el uso del control
+                    neuronal simulado.
+                </span>
+
+            </label>
+
+            <button id="continue-button"
+                    class="btn btn-primary"
+                    disabled>
+
+                Aceptar y continuar
+
+            </button>
+
+            <button id="reject-button"
+                    class="btn btn-secondary">
+
+                Continuar sin aceptar
+
+            </button>
+
+            <p class="prototype-note">
+                Aceptar no activa automáticamente la prótesis.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

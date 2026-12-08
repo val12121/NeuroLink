@@ -7,7 +7,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>FuturX</title>
+    <title>NeuroLink - Bienvenida</title>
 
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/components.css">
@@ -18,14 +18,80 @@
 
 <body>
 
-    <main class="app">
+    <main class="app welcome-screen">
 
-        <h1>FuturX</h1>
+        <!-- Identidad visual -->
 
-        <p>Recupera el control de tus movimientos.</p>
+        <header class="welcome-brand">
+
+            <img src="assets/images/logo.svg"
+                 class="brand-logo"
+                 alt="">
+
+            <h1 class="brand-title">
+                Neuro<span>Link</span>
+            </h1>
+
+            <p class="brand-slogan">
+                Conecta tu mente.<br>
+                Recupera tu autonomía.
+            </p>
+
+        </header>
+
+        <!-- Acciones principales -->
+
+        <section class="welcome-actions"
+                 aria-label="Acceso a NeuroLink">
+
+            <a href="pages/login.html"
+               class="btn btn-primary">
+
+                Iniciar sesión
+
+            </a>
+
+            <button type="button"
+                    class="btn btn-google"
+                    id="google-login">
+
+                <img src="assets/icons/google.svg"
+                     class="btn-icon"
+                     alt="">
+
+                Continuar con Google
+
+            </button>
+
+            <p class="register-text">
+
+                ¿No tienes cuenta?
+
+                <a href="pages/register.html"
+                   class="text-link">
+
+                    Regístrate
+
+                </a>
+
+            </p>
+
+            <p id="login-feedback"
+               role="status"></p>
+
+        </section>
+
+        <!-- Pie de página -->
+
+        <footer class="welcome-footer">
+
+            <p>NeuroLink · Versión prototipo</p>
+
+        </footer>
 
     </main>
 
 </body>
 
 </html>
+
