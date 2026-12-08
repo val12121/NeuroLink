@@ -51,3 +51,55 @@
     --font-brand: 42px;
     --logo-size: 140px;
 }
+
+/* =========================
+   ACCESIBILIDAD
+   ========================= */
+
+
+/* Texto ampliado */
+
+:root.large-text {
+
+    --font-small: 17px;
+
+    --font-body: 20px;
+
+    --font-subtitle: 26px;
+
+    --font-title: 34px;
+
+    --font-brand: 46px;
+
+    --button-height: 60px;
+
+}
+
+
+/* Alto contraste */
+
+:root.high-contrast {
+
+    --color-background: #000000;
+
+    --color-surface: #121212;
+
+    --color-text: #FFFFFF;
+
+    --color-text-secondary: #FFFFFF;
+
+    --color-muted: #E5E7EB;
+
+    --color-border: #FFFFFF;
+
+    --color-primary: #164B9E;
+
+    --color-accent: #BAE6FD;
+
+    --color-success: #86EFAC;
+
+    --color-error: #FCA5A5;
+
+    --color-warning: #FDE047;
+
+}

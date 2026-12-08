@@ -86,7 +86,46 @@ if (!storedUser) {
             NeuroDevice.isActive()
                 ? "Control neuronal activado"
                 : "Control neuronal desactivado";
+        const safetyTitle =
+            document.getElementById("safety-title");
 
+        const safetyDescription =
+            document.getElementById("safety-description");
+
+
+        if (!NeuroDevice.hasConsent()) {
+
+            safetyTitle.textContent =
+                "Consentimiento no concedido";
+
+            safetyDescription.textContent =
+                "El control neuronal no está autorizado.";
+
+        } else if (NeuroDevice.isBlocked()) {
+
+            safetyTitle.textContent =
+                "Movimiento bloqueado";
+
+            safetyDescription.textContent =
+                "Se requiere una confirmación para reactivar.";
+
+        } else if (NeuroDevice.isActive()) {
+
+            safetyTitle.textContent =
+                "Control habilitado";
+
+            safetyDescription.textContent =
+                "Esperando una intención motora.";
+
+        } else {
+
+            safetyTitle.textContent =
+                "Sistema desactivado";
+
+            safetyDescription.textContent =
+                "No se ejecutarán movimientos.";
+
+        }
     }
 
 
@@ -165,5 +204,26 @@ if (!storedUser) {
 
 
     renderDevice();
+    window.addEventListener("pageshow", () => {
+
+    if (!sessionStorage.getItem("neurolink-user")) {
+
+        window.location.replace("../index.html");
+
+        return;
+
+    }
+
+    if (!sessionStorage.getItem("neurolink-consent")) {
+
+        window.location.replace("consent.html");
+
+        return;
+
+    }
+
+    renderDevice();
+
+});
 
 }

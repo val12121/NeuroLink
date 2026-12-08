@@ -561,3 +561,157 @@ a.btn {
 .history-content p {
     font-size: var(--font-small);
 }
+
+/* =========================
+   PANTALLA DE AJUSTES
+   ========================= */
+
+.settings-screen {
+    gap: var(--space-lg);
+}
+
+.profile-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    flex-shrink: 0;
+
+    background: var(--color-primary);
+    color: var(--color-white);
+
+    border-radius: 50%;
+
+    font-size: var(--font-title);
+    font-weight: 700;
+}
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-information h2 {
+    font-size: var(--font-subtitle);
+}
+
+.profile-information p {
+    font-size: var(--font-small);
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.settings-section > h2 {
+    font-size: var(--font-subtitle);
+}
+
+.settings-card {
+    padding: var(--space-md);
+    gap: var(--space-md);
+}
+
+.settings-card h3 {
+    font-size: var(--font-body);
+}
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.settings-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.settings-item-content p {
+    font-size: var(--font-small);
+}
+
+.settings-divider {
+    height: 1px;
+    background: var(--color-border);
+}
+
+.danger-text {
+    color: var(--color-error);
+}
+
+.consent-accepted {
+    color: var(--color-success);
+}
+
+.consent-rejected {
+    color: var(--color-warning);
+}
+
+/* Adaptaciones del texto ampliado */
+
+.large-text .nav-item {
+    font-size: 14px;
+}
+
+.large-text .simulation-label,
+.large-text .chart-day,
+.large-text .welcome-footer p {
+    font-size: 15px;
+}
+
+.large-text .quick-grid {
+    grid-template-columns: 1fr;
+}
+
+.large-text .dashboard {
+    padding-bottom: 140px;
+}
+
+
+/* Reducción de movimiento manual */
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+
+    animation: none !important;
+
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+
+}
+
+
+/* Respetar preferencias del sistema operativo */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
