@@ -2,11 +2,11 @@ const NeuroDevice = {
 
     hasConsent() {
 
-        return sessionStorage.getItem(
-            "neurolink-consent"
-        ) === "accepted";
+    return sessionStorage.getItem(
+        "neurolink-consent"
+    ) === "accepted";
 
-    },
+},
 
     isConnected() {
 
@@ -15,6 +15,49 @@ const NeuroDevice = {
         ) === "true";
 
     },
+hasSession() {
+
+    return Boolean(
+        sessionStorage.getItem("neurolink-user")
+    );
+
+},
+
+canMove() {
+
+    return this.hasSession() &&
+           this.hasConsent() &&
+           this.isConnected() &&
+           this.isActive() &&
+           !this.isBlocked();
+
+},
+
+getState() {
+
+    if (!this.hasSession()) {
+        return "unauthenticated";
+    }
+
+    if (!this.hasConsent()) {
+        return "no-consent";
+    }
+
+    if (!this.isConnected()) {
+        return "disconnected";
+    }
+
+    if (this.isBlocked()) {
+        return "blocked";
+    }
+
+    if (this.isActive()) {
+        return "active";
+    }
+
+    return "connected";
+
+},
 
 isActive() {
 
@@ -73,9 +116,11 @@ isActive() {
 
     activate(confirmed = false) {
 
-    if (!confirmed ||
+    if (confirmed !== true ||
+        !this.hasSession() ||
         !this.hasConsent() ||
-        !this.isConnected()) {
+        !this.isConnected() ||
+        this.isBlocked()) {
 
         this.deactivate();
 
@@ -112,7 +157,13 @@ isBlocked() {
 
 reactivate(confirmed = false) {
 
-    if (!this.activate(confirmed)) {
+    if (confirmed !== true ||
+        !this.hasSession() ||
+        !this.hasConsent() ||
+        !this.isConnected()) {
+
+        this.deactivate();
+
         return false;
     }
 
@@ -120,7 +171,7 @@ reactivate(confirmed = false) {
         "neurolink-blocked"
     );
 
-    return true;
+    return this.activate(true);
 
 },
 

@@ -1,5 +1,32 @@
 function initTraining() {
+    const simulateDisconnection =
+    document.getElementById(
+        "simulate-disconnection"
+    );
 
+simulateDisconnection.addEventListener("click", () => {
+
+    NeuroDevice.disconnect();
+
+    if (dialog.open) {
+        dialog.close();
+    }
+
+    showFeedback(
+
+        objectHeld
+
+            ? "Conexión perdida. Movimiento desactivado y objeto virtual retenido."
+
+            : "Conexión perdida. Vuelve a conectar el implante para continuar.",
+
+        "error"
+
+    );
+
+    render();
+
+});
     // Comprobar sesión y consentimiento
 
     if (!sessionStorage.getItem("neurolink-user")) {
@@ -94,7 +121,8 @@ function initTraining() {
     // Actualizar interfaz
 
     function render() {
-
+        simulateDisconnection.disabled =
+        !NeuroDevice.isConnected();
         const available =
             NeuroDevice.hasConsent() &&
             NeuroDevice.isConnected();
@@ -125,8 +153,9 @@ function initTraining() {
             actionButton.textContent =
                 "Activar control";
 
-            handStatus.textContent =
-                "Conecta el implante y revisa el consentimiento.";
+            handStatus.textContent = objectHeld
+              ? "Control no disponible. Objeto virtual retenido."
+              : "Conecta el implante y revisa el consentimiento.";
 
         } else if (blocked) {
 
@@ -153,11 +182,15 @@ function initTraining() {
 
             if (!active) {
 
-                actionButton.textContent =
-                    "Activar control";
+              actionButton.textContent =
+                  "Activar control";
 
-                handStatus.textContent =
-                    "Movimiento desactivado";
+              handStatus.textContent = objectHeld
+
+                  ? "Control desactivado. Objeto retenido."
+
+                  : "Movimiento desactivado";
+
 
             } else if (objectHeld) {
 
@@ -288,22 +321,65 @@ function initTraining() {
 
         if (objectHeld) {
 
-            VirtualHand.render("open");
+    if (!NeuroDevice.canMove()) {
+        render();
+        return;
+    }
 
-            objectHeld = false;
+    const signal = document.querySelector(
+        'input[name="signal"]:checked'
+    ).value;
 
-            NeuroHistory.add(selectedGrip, "completed");
+    if (signal === "ambiguous") {
 
-            showFeedback(
-                "Objeto liberado. Ejercicio completado.",
-                "success"
-            );
+        NeuroDevice.block();
 
-            render();
+        NeuroHistory.add(
+            selectedGrip,
+            "blocked"
+        );
 
-            return;
+        showFeedback(
+            "Liberación bloqueada. El objeto permanece retenido.",
+            "error"
+        );
 
-        }
+        render();
+
+        return;
+
+    }
+
+    if (signal !== "clear") {
+
+        showFeedback(
+            "Selecciona una señal clara para liberar el objeto.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+    VirtualHand.render("open");
+
+    objectHeld = false;
+
+    NeuroHistory.add(
+        selectedGrip,
+        "completed"
+    );
+
+    showFeedback(
+        "Objeto liberado. Ejercicio completado.",
+        "success"
+    );
+
+    render();
+
+    return;
+
+}
 
 
         // Leer señal neuronal simulada
@@ -351,7 +427,18 @@ function initTraining() {
         }
 
         // Ejecutar agarre
+        if (!NeuroDevice.canMove()) {
 
+            showFeedback(
+                "Movimiento no autorizado.",
+                "error"
+            );
+
+            render();
+
+            return;
+
+        }
         VirtualHand.render(selectedGrip);
 
         objectHeld = true;
@@ -377,9 +464,16 @@ function initTraining() {
         }
 
         showFeedback(
-            "Control neuronal desactivado. No se ejecutarán nuevos movimientos.",
-            "warning"
-        );
+
+    objectHeld
+
+        ? "Control desactivado. Reactiva el sistema para liberar el objeto."
+
+        : "Control desactivado. No se ejecutarán nuevos movimientos.",
+
+    "warning"
+
+);
 
         render();
 
@@ -396,11 +490,24 @@ function initTraining() {
 
     });
 
-    window.addEventListener("pageshow", () => {
+    window.addEventListener("pageshow", (event) => {
 
-        NeuroDevice.deactivate();
+    NeuroDevice.deactivate();
 
-        render();
+    if (!NeuroGuard.check()) {
+        return;
+    }
+
+    if (event.persisted) {
+
+        window.location.reload();
+
+        return;
+
+    }
+
+    render();
+
 
     });
 
