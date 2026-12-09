@@ -3,134 +3,130 @@
 
 <head>
 
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>NeuroLink - Consentimiento informado</title>
+  <title>NeuroLink - Consentimiento informado</title>
 
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/styles.css">
 
-    <script src="../js/consent.js" defer></script>
-    <script src="../js/preferences.js" defer></script>
+  <script src="../js/consent.js" defer></script>
+  <script src="../js/preferences.js" defer></script>
 
 </head>
 
 <body>
+  <a href="#main-content" id="main-content"
+      tabindex="-1" class="skip-link">
+    Saltar al contenido principal
+  </a>
+  <main class="app consent-screen">
 
-    <main class="app consent-screen">
+    <header class="auth-brand">
 
-        <header class="auth-brand">
+      <img src="../assets/images/logo.svg" class="auth-logo" alt="">
 
-            <img src="../assets/images/logo.svg"
-                 class="auth-logo"
-                 alt="">
+      <h1>Tú tienes el control</h1>
 
-            <h1>Tú tienes el control</h1>
+      <p>
+        Antes de comenzar, conoce cómo funciona
+        NeuroLink y cuáles son tus derechos.
+      </p>
 
-            <p>
-                Antes de comenzar, conoce cómo funciona
-                NeuroLink y cuáles son tus derechos.
-            </p>
+    </header>
 
-        </header>
+    <section class="consent-information" aria-label="Información del consentimiento">
 
-        <section class="consent-information"
-                 aria-label="Información del consentimiento">
+      <article class="card">
 
-            <article class="card">
+        <h2 class="card-title">
+          Control voluntario
+        </h2>
 
-                <h2 class="card-title">
-                    Control voluntario
-                </h2>
+        <p class="card-description">
+          El sistema está diseñado para responder
+          únicamente a tus intenciones de movimiento.
+        </p>
 
-                <p class="card-description">
-                    El sistema está diseñado para responder
-                    únicamente a tus intenciones de movimiento.
-                </p>
+      </article>
 
-            </article>
+      <article class="card">
 
-            <article class="card">
+        <h2 class="card-title">
+          Seguridad
+        </h2>
 
-                <h2 class="card-title">
-                    Seguridad
-                </h2>
+        <p class="card-description">
+          Si una señal no es suficientemente clara,
+          el sistema bloqueará el movimiento.
+        </p>
 
-                <p class="card-description">
-                    Si una señal no es suficientemente clara,
-                    el sistema bloqueará el movimiento.
-                </p>
+      </article>
 
-            </article>
+      <article class="card">
 
-            <article class="card">
+        <h2 class="card-title">
+          Tu decisión
+        </h2>
 
-                <h2 class="card-title">
-                    Tu decisión
-                </h2>
+        <p class="card-description">
+          Puedes desactivar el control neuronal
+          y retirar tu consentimiento en cualquier
+          momento.
+        </p>
 
-                <p class="card-description">
-                    Puedes desactivar el control neuronal
-                    y retirar tu consentimiento en cualquier
-                    momento.
-                </p>
+      </article>
 
-            </article>
+      <article class="card">
 
-            <article class="card">
+        <h2 class="card-title">
+          Privacidad
+        </h2>
 
-                <h2 class="card-title">
-                    Privacidad
-                </h2>
+        <p class="card-description">
+          Este prototipo no recoge señales neuronales
+          reales ni información médica.
+        </p>
 
-                <p class="card-description">
-                    Este prototipo no recoge señales neuronales
-                    reales ni información médica.
-                </p>
+      </article>
 
-            </article>
+    </section>
 
-        </section>
+    <section class="consent-actions">
 
-        <section class="consent-actions">
+      <label class="checkbox-group">
 
-            <label class="checkbox-group">
+        <input type="checkbox" id="accept-consent">
 
-                <input type="checkbox" id="accept-consent">
+        <span>
+          He leído la información y acepto
+          voluntariamente el uso del control
+          neuronal simulado.
+        </span>
 
-                <span>
-                    He leído la información y acepto
-                    voluntariamente el uso del control
-                    neuronal simulado.
-                </span>
+      </label>
 
-            </label>
+      <button id="continue-button" class="btn btn-primary" disabled>
 
-            <button id="continue-button"
-                    class="btn btn-primary"
-                    disabled>
+        Aceptar y continuar
 
-                Aceptar y continuar
+      </button>
 
-            </button>
+      <button id="reject-button" class="btn btn-secondary">
 
-            <button id="reject-button"
-                    class="btn btn-secondary">
+        Continuar sin aceptar
 
-                Continuar sin aceptar
+      </button>
 
-            </button>
+      <p class="prototype-note">
+        Aceptar no activa automáticamente la prótesis.
+      </p>
 
-            <p class="prototype-note">
-                Aceptar no activa automáticamente la prótesis.
-            </p>
+    </section>
 
-        </section>
-
-    </main>
+  </main>
 
 </body>
 

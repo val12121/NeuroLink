@@ -22,11 +22,11 @@ const VirtualHand = {
 
         const positions = {
 
-            open:  [0, 0, 0, 0],
+            open: [0, 0, 0, 0],
 
             pinza: [65, 0, 0, 0],
 
-            puno:  [90, 90, 90, 90],
+            puno: [90, 90, 90, 90],
 
             llave: [85, 90, 90, 90]
 
@@ -150,24 +150,18 @@ const VirtualHand = {
                 </g>
 
             </svg>
-
         `;
 
-
         const descriptions = {
-
             open: "Mano virtual abierta",
             pinza: "Mano virtual realizando una pinza",
             puno: "Mano virtual cerrada en puño",
             llave: "Mano virtual realizando un agarre de llave"
-
         };
 
         this.container.setAttribute(
             "aria-label",
-            descriptions[position] || descriptions.open
+            descriptions[position] || "Mano virtual"
         );
-
     }
-
 };

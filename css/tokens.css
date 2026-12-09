@@ -7,11 +7,11 @@
     /* Colores secundarios */
     --color-surface: #334155;
     --color-text-secondary: #CBD5E1;
-    --color-border: #64748B;
+    --color-border: #94A3B8;
 
     /* Colores semánticos */
     --color-success: #4ADE80;
-    --color-error: #F87171;
+    --color-error: #FCA5A5;
     --color-warning: #F4B942;
 
     /* Tipografía */
@@ -45,7 +45,7 @@
     --color-accent: #93C5FD;
     --color-white: #FFFFFF;
     --color-black: #1F1F1F;
-    --color-muted: #94A3B8;
+    --color-muted: #CBD5E1;
 
     /* Marca */
     --font-brand: 42px;

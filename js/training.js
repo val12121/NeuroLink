@@ -1,50 +1,17 @@
 function initTraining() {
-    const simulateDisconnection =
-    document.getElementById(
-        "simulate-disconnection"
-    );
 
-simulateDisconnection.addEventListener("click", () => {
+    // =========================
+    // PROTECCIÓN DE SESIÓN
+    // =========================
 
-    NeuroDevice.disconnect();
-
-    if (dialog.open) {
-        dialog.close();
-    }
-
-    showFeedback(
-
-        objectHeld
-
-            ? "Conexión perdida. Movimiento desactivado y objeto virtual retenido."
-
-            : "Conexión perdida. Vuelve a conectar el implante para continuar.",
-
-        "error"
-
-    );
-
-    render();
-
-});
-    // Comprobar sesión y consentimiento
-
-    if (!sessionStorage.getItem("neurolink-user")) {
-
-        window.location.replace("../index.html");
+    if (!NeuroGuard.check()) {
         return;
-
-    }
-
-    if (!sessionStorage.getItem("neurolink-consent")) {
-
-        window.location.replace("consent.html");
-        return;
-
     }
 
 
-    // Elementos de la interfaz
+    // =========================
+    // ELEMENTOS DE LA INTERFAZ
+    // =========================
 
     const gripButtons =
         document.querySelectorAll(".grip-button");
@@ -70,6 +37,12 @@ simulateDisconnection.addEventListener("click", () => {
     const feedback =
         document.getElementById("training-feedback");
 
+    const urgentFeedback =
+        document.getElementById("urgent-feedback");
+
+    const normalFeedback =
+        document.getElementById("normal-feedback");
+
     const gripDescription =
         document.getElementById("grip-description");
 
@@ -82,8 +55,13 @@ simulateDisconnection.addEventListener("click", () => {
     const cancelButton =
         document.getElementById("cancel-activation");
 
+    const simulateDisconnection =
+        document.getElementById("simulate-disconnection");
 
-    // Estado del entrenamiento
+
+    // =========================
+    // ESTADO DEL ENTRENAMIENTO
+    // =========================
 
     let selectedGrip = "pinza";
 
@@ -100,14 +78,16 @@ simulateDisconnection.addEventListener("click", () => {
     };
 
 
-    // Iniciar siempre sin movimiento autorizado
+    // Iniciar sin movimiento autorizado
 
     NeuroDevice.deactivate();
 
     VirtualHand.init();
 
 
-    // Mostrar mensajes
+    // =========================
+    // FEEDBACK ACCESIBLE
+    // =========================
 
     function showFeedback(message, type = "info") {
 
@@ -115,15 +95,54 @@ simulateDisconnection.addEventListener("click", () => {
 
         feedback.textContent = message;
 
+        if (urgentFeedback && normalFeedback) {
+
+            urgentFeedback.textContent =
+                type === "error" ? message : "";
+
+            normalFeedback.textContent =
+                type !== "error" ? message : "";
+
+        }
+
     }
 
 
-    // Actualizar interfaz
+    // =========================
+    // REGISTRO DE ACTIVIDAD
+    // =========================
+
+    function registerActivity(result) {
+
+        try {
+
+            return NeuroHistory.add(
+                selectedGrip,
+                result
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Error al registrar actividad:",
+                error
+            );
+
+            return false;
+
+        }
+
+    }
+
+
+    // =========================
+    // ACTUALIZAR INTERFAZ
+    // =========================
 
     function render() {
-        simulateDisconnection.disabled =
-        !NeuroDevice.isConnected();
+
         const available =
+            NeuroDevice.hasSession() &&
             NeuroDevice.hasConsent() &&
             NeuroDevice.isConnected();
 
@@ -131,15 +150,22 @@ simulateDisconnection.addEventListener("click", () => {
             NeuroDevice.isBlocked();
 
         const active =
-            NeuroDevice.isActive();
+            NeuroDevice.canMove();
+
+
+        if (simulateDisconnection) {
+
+            simulateDisconnection.disabled =
+                !NeuroDevice.isConnected();
+
+        }
 
 
         connectionLink.hidden = available;
 
         actionButton.disabled = !available;
 
-        stopButton.disabled =
-            !active && !objectHeld;
+        stopButton.disabled = !active;
 
 
         if (!available) {
@@ -154,8 +180,11 @@ simulateDisconnection.addEventListener("click", () => {
                 "Activar control";
 
             handStatus.textContent = objectHeld
-              ? "Control no disponible. Objeto virtual retenido."
-              : "Conecta el implante y revisa el consentimiento.";
+
+                ? "Control no disponible. Objeto virtual retenido."
+
+                : "Conecta el implante y revisa el consentimiento.";
+
 
         } else if (blocked) {
 
@@ -168,8 +197,12 @@ simulateDisconnection.addEventListener("click", () => {
             actionButton.textContent =
                 "Reactivar control";
 
-            handStatus.textContent =
-                "Bloqueado por seguridad";
+            handStatus.textContent = objectHeld
+
+                ? "Bloqueado por seguridad. Objeto retenido."
+
+                : "Bloqueado por seguridad";
+
 
         } else {
 
@@ -182,14 +215,14 @@ simulateDisconnection.addEventListener("click", () => {
 
             if (!active) {
 
-              actionButton.textContent =
-                  "Activar control";
+                actionButton.textContent =
+                    "Activar control";
 
-              handStatus.textContent = objectHeld
+                handStatus.textContent = objectHeld
 
-                  ? "Control desactivado. Objeto retenido."
+                    ? "Control desactivado. Objeto retenido."
 
-                  : "Movimiento desactivado";
+                    : "Movimiento desactivado";
 
 
             } else if (objectHeld) {
@@ -199,6 +232,7 @@ simulateDisconnection.addEventListener("click", () => {
 
                 handStatus.textContent =
                     "Objeto agarrado correctamente";
+
 
             } else {
 
@@ -220,7 +254,9 @@ simulateDisconnection.addEventListener("click", () => {
 
             button.setAttribute(
                 "aria-pressed",
-                String(button.dataset.grip === selectedGrip)
+                String(
+                    button.dataset.grip === selectedGrip
+                )
             );
 
         });
@@ -228,7 +264,9 @@ simulateDisconnection.addEventListener("click", () => {
     }
 
 
-    // Seleccionar agarre
+    // =========================
+    // SELECCIONAR AGARRE
+    // =========================
 
     gripButtons.forEach(button => {
 
@@ -248,20 +286,34 @@ simulateDisconnection.addEventListener("click", () => {
     });
 
 
-    // Confirmar activación
+    // =========================
+    // CONFIRMAR ACTIVACIÓN
+    // =========================
 
     confirmButton.addEventListener("click", () => {
 
-        const success =
-            NeuroDevice.reactivate(true);
+        const success = NeuroDevice.isBlocked()
+
+            ? NeuroDevice.reactivate(true)
+
+            : NeuroDevice.activate(true);
+
 
         dialog.close();
+
 
         if (success) {
 
             showFeedback(
-                "Control habilitado. Esperando tu intención motora.",
+
+                objectHeld
+
+                    ? "Control habilitado. Puedes liberar el objeto."
+
+                    : "Control habilitado. Esperando tu intención motora.",
+
                 "success"
+
             );
 
         } else {
@@ -287,17 +339,27 @@ simulateDisconnection.addEventListener("click", () => {
     });
 
 
-    // Acción principal
+    // =========================
+    // ACCIÓN PRINCIPAL
+    // =========================
 
     actionButton.addEventListener("click", () => {
 
         showFeedback("");
 
 
-        if (!NeuroDevice.hasConsent() ||
+        // Comprobar autorización
+
+        if (!NeuroDevice.hasSession() ||
+            !NeuroDevice.hasConsent() ||
             !NeuroDevice.isConnected()) {
 
             NeuroDevice.deactivate();
+
+            showFeedback(
+                "Movimiento no autorizado.",
+                "error"
+            );
 
             render();
 
@@ -317,116 +379,8 @@ simulateDisconnection.addEventListener("click", () => {
         }
 
 
-        // Liberar objeto
+        // Comprobación centralizada
 
-        if (objectHeld) {
-
-    if (!NeuroDevice.canMove()) {
-        render();
-        return;
-    }
-
-    const signal = document.querySelector(
-        'input[name="signal"]:checked'
-    ).value;
-
-    if (signal === "ambiguous") {
-
-        NeuroDevice.block();
-
-        NeuroHistory.add(
-            selectedGrip,
-            "blocked"
-        );
-
-        showFeedback(
-            "Liberación bloqueada. El objeto permanece retenido.",
-            "error"
-        );
-
-        render();
-
-        return;
-
-    }
-
-    if (signal !== "clear") {
-
-        showFeedback(
-            "Selecciona una señal clara para liberar el objeto.",
-            "warning"
-        );
-
-        return;
-
-    }
-
-    VirtualHand.render("open");
-
-    objectHeld = false;
-
-    NeuroHistory.add(
-        selectedGrip,
-        "completed"
-    );
-
-    showFeedback(
-        "Objeto liberado. Ejercicio completado.",
-        "success"
-    );
-
-    render();
-
-    return;
-
-}
-
-
-        // Leer señal neuronal simulada
-
-        const signal = document.querySelector(
-            'input[name="signal"]:checked'
-        ).value;
-
-
-        // Señal ambigua: bloquear sin ejecutar agarre
-
-        if (signal === "ambiguous") {
-
-            NeuroDevice.block();
-
-            NeuroHistory.add(selectedGrip, "blocked");
-
-            showFeedback(
-                "Señal ambigua detectada. Movimiento bloqueado por seguridad.",
-                "error"
-            );
-
-            render();
-
-            return;
-
-        }
-
-
-        // Objeto no agarrado
-
-        if (signal === "failed-grip") {
-
-            NeuroHistory.add(selectedGrip, "failed");
-
-            showFeedback(
-                "No se ha agarrado el objeto. Ajusta la posición y vuelve a intentarlo.",
-                "warning"
-            );
-
-            render();
-
-            return;
-
-        }
-
-        // Ejecutar agarre
         if (!NeuroDevice.canMove()) {
 
             showFeedback(
@@ -439,6 +393,123 @@ simulateDisconnection.addEventListener("click", () => {
             return;
 
         }
+
+
+        // Leer señal neuronal simulada
+
+        const signalInput = document.querySelector(
+            'input[name="signal"]:checked'
+        );
+
+        const signal = signalInput?.value;
+
+
+        // =========================
+        // SEÑAL AMBIGUA O DESCONOCIDA
+        // =========================
+
+        if (!["clear", "failed-grip"].includes(signal)) {
+
+            NeuroDevice.block();
+
+            const saved = registerActivity("blocked");
+
+            let message = objectHeld
+
+                ? "Liberación bloqueada. El objeto permanece retenido."
+
+                : "Señal no válida o ambigua. Movimiento bloqueado por seguridad.";
+
+            if (!saved) {
+
+                message += " No se ha podido guardar el registro.";
+
+            }
+
+            showFeedback(message, "error");
+
+            render();
+
+            return;
+
+        }
+
+
+        // =========================
+        // LIBERAR OBJETO
+        // =========================
+
+        if (objectHeld) {
+
+            if (signal !== "clear") {
+
+                showFeedback(
+                    "Selecciona una señal clara para liberar el objeto.",
+                    "warning"
+                );
+
+                return;
+
+            }
+
+
+            VirtualHand.render("open");
+
+            objectHeld = false;
+
+            const saved = registerActivity("completed");
+
+
+            showFeedback(
+
+                saved
+
+                    ? "Objeto liberado. Ejercicio completado."
+
+                    : "Objeto liberado, pero no se ha podido guardar el ejercicio.",
+
+                saved ? "success" : "warning"
+
+            );
+
+            render();
+
+            return;
+
+        }
+
+
+        // =========================
+        // AGARRE FALLIDO
+        // =========================
+
+        if (signal === "failed-grip") {
+
+            const saved = registerActivity("failed");
+
+            showFeedback(
+
+                saved
+
+                    ? "No se ha agarrado el objeto. Ajusta la posición y vuelve a intentarlo."
+
+                    : "Agarre fallido. No se ha podido guardar el registro.",
+
+                "warning"
+
+            );
+
+            render();
+
+            return;
+
+        }
+
+
+        // =========================
+        // EJECUTAR AGARRE
+        // =========================
+
         VirtualHand.render(selectedGrip);
 
         objectHeld = true;
@@ -453,68 +524,86 @@ simulateDisconnection.addEventListener("click", () => {
     });
 
 
-    // Desactivación voluntaria
+    // =========================
+    // DESACTIVACIÓN VOLUNTARIA
+    // =========================
 
     stopButton.addEventListener("click", () => {
 
         NeuroDevice.deactivate();
 
         if (dialog.open) {
+
             dialog.close();
+
         }
 
         showFeedback(
 
-    objectHeld
+            objectHeld
 
-        ? "Control desactivado. Reactiva el sistema para liberar el objeto."
+                ? "Control desactivado. Reactiva el sistema para liberar el objeto."
 
-        : "Control desactivado. No se ejecutarán nuevos movimientos.",
+                : "Control desactivado. No se ejecutarán nuevos movimientos.",
 
-    "warning"
+            "warning"
 
-);
+        );
 
         render();
 
     });
 
 
-    // Registrar ejercicio completado
+    // =========================
+    // PÉRDIDA DE CONEXIÓN
+    // =========================
 
-    // Desactivar al abandonar la pantalla
+    if (simulateDisconnection) {
+
+        simulateDisconnection.addEventListener("click", () => {
+
+            NeuroDevice.disconnect();
+
+            if (dialog.open) {
+
+                dialog.close();
+
+            }
+
+            showFeedback(
+
+                objectHeld
+
+                    ? "Conexión perdida. Movimiento desactivado y objeto virtual retenido."
+
+                    : "Conexión perdida. Vuelve a conectar el implante para continuar.",
+
+                "error"
+            );
+            render();
+        });
+    }
+
+    // =========================
+    // SEGURIDAD EN LA NAVEGACIÓN
+    // =========================
 
     window.addEventListener("pagehide", () => {
-
         NeuroDevice.deactivate();
-
     });
-
     window.addEventListener("pageshow", (event) => {
-
-    NeuroDevice.deactivate();
-
-    if (!NeuroGuard.check()) {
-        return;
-    }
-
-    if (event.persisted) {
-
-        window.location.reload();
-
-        return;
-
-    }
-
-    render();
-
-
+        NeuroDevice.deactivate();
+        if (!NeuroGuard.check()) {
+            return;
+        }
+        if (event.persisted) {
+            window.location.reload();
+            return;
+        }
+        render();
     });
-
-
+    // Renderizado inicial
     render();
-
 }
-
-
 initTraining();

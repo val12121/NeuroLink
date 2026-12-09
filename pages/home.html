@@ -3,177 +3,160 @@
 
 <head>
 
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>NeuroLink - Inicio</title>
+  <title>NeuroLink - Inicio</title>
 
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/styles.css">
 
-    <script src="../js/device.js" defer></script>
-    <script src="../js/guard.js" defer></script> 
-    <script src="../js/navigation.js" defer></script>
-    <script src="../js/preferences.js" defer></script>
-    <script src="../js/home.js" defer></script>
+  <script src="../js/device.js" defer></script>
+  <script src="../js/guard.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/preferences.js" defer></script>
+  <script src="../js/home.js" defer></script>
 
 </head>
 
 <body>
+  <a href="#main-content" id="main-content"
+      tabindex="-1" class="skip-link">
+    Saltar al contenido principal
+  </a>
+  <main class="app dashboard">
 
-    <main class="app dashboard">
+    <!-- Cabecera -->
 
-        <!-- Cabecera -->
+    <header class="dashboard-header">
 
-        <header class="dashboard-header">
+      <div class="header-brand">
 
-            <div class="header-brand">
+        <img src="../assets/images/logo.svg" alt="">
 
-                <img src="../assets/images/logo.svg"
-                     alt="">
+        <span>Neuro<span class="accent">Link</span></span>
 
-                <span>Neuro<span class="accent">Link</span></span>
+      </div>
 
-            </div>
+      <a href="settings.html" class="profile-button" aria-label="Abrir perfil y configuración">
 
-            <a href="settings.html"
-               class="profile-button"
-               aria-label="Abrir perfil y configuración">
+        <span id="profile-initial">P</span>
 
-                <span id="profile-initial">P</span>
+      </a>
 
-            </a>
-
-        </header>
-
-
-        <!-- Saludo -->
-
-        <section class="dashboard-greeting">
-
-            <h1 id="user-greeting">Hola</h1>
-
-            <p>Recupera el control, a tu ritmo.</p>
-
-        </section>
+    </header>
 
 
-        <!-- Estado de la prótesis -->
+    <!-- Saludo -->
 
-        <section class="card prosthesis-card">
+    <section class="dashboard-greeting">
 
-            <h2 class="card-title">Mi prótesis</h2>
+      <h1 id="user-greeting">Hola</h1>
 
-            <img src="../assets/images/prosthesis.svg"
-                 class="prosthesis-image"
-                 alt="Representación de la prótesis de mano">
+      <p>Recupera el control, a tu ritmo.</p>
 
-            <div class="device-status"
-                 id="device-status"
-                 data-state="disconnected"
-                 role="status">
-
-                <span class="status-dot"
-                      aria-hidden="true"></span>
-
-                <span id="connection-text">
-                    Implante desconectado
-                </span>
-
-            </div>
-
-            <p id="control-status"
-               class="card-description">
-
-                Control neuronal desactivado
-
-            </p>
-
-            <button id="connect-button"
-                    class="btn btn-primary">
-
-                Conectar implante
-
-            </button>
-
-            <p id="device-feedback"
-               class="card-description"
-               role="status"></p>
-
-        </section>
+    </section>
 
 
-        <!-- Accesos rápidos -->
+    <!-- Estado de la prótesis -->
 
-        <section class="quick-access">
+    <section class="card prosthesis-card">
 
-            <h2>Accesos rápidos</h2>
+      <h2 class="card-title">Mi prótesis</h2>
 
-            <div class="quick-grid">
+      <img src="../assets/images/prosthesis.svg" class="prosthesis-image" alt="Representación de la prótesis de mano">
 
-                <a href="training.html"
-                   class="card quick-card">
+      <div class="device-status" id="device-status" data-state="disconnected" role="status">
 
-                    <span class="quick-icon"
-                          aria-hidden="true">✋</span>
+        <span class="status-dot" aria-hidden="true"></span>
 
-                    <h3>Entrenamiento</h3>
+        <span id="connection-text">
+          Implante desconectado
+        </span>
 
-                    <p>Practica tus agarres</p>
+      </div>
 
-                </a>
+      <p id="control-status" class="card-description">
 
-                <a href="activity.html"
-                   class="card quick-card">
+        Control neuronal desactivado
 
-                    <span class="quick-icon"
-                          aria-hidden="true">▥</span>
+      </p>
 
-                    <h3>Actividad</h3>
+      <button id="connect-button" class="btn btn-primary">
 
-                    <p>Consulta tu progreso</p>
+        Conectar implante
 
-                </a>
+      </button>
 
-            </div>
+      <p id="device-feedback" class="card-description" role="status"></p>
 
-        </section>
+    </section>
 
 
-        <!-- Información de seguridad -->
+    <!-- Accesos rápidos -->
 
-        <section class="card safety-card">
+    <section class="quick-access">
 
-            <span class="safety-icon"
-                  aria-hidden="true">✓</span>
+      <h2>Accesos rápidos</h2>
 
-            <div>
+      <div class="quick-grid">
 
-                <h3 id="safety-title">
-                    Sistema desactivado
-                </h3>
+        <a href="training.html" class="card quick-card">
 
-                <p id="safety-description">
-                    Movimiento desactivado.
-                </p>
+          <span class="quick-icon" aria-hidden="true">✋</span>
 
-            </div>
+          <h3>Entrenamiento</h3>
 
-        </section>
+          <p>Practica tus agarres</p>
 
-        <p class="prototype-note">
-            NeuroLink · Dispositivo simulado
+        </a>
+
+        <a href="activity.html" class="card quick-card">
+
+          <span class="quick-icon" aria-hidden="true">▥</span>
+
+          <h3>Actividad</h3>
+
+          <p>Consulta tu progreso</p>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- Información de seguridad -->
+
+    <section class="card safety-card">
+
+      <span class="safety-icon" aria-hidden="true">✓</span>
+
+      <div>
+
+        <h3 id="safety-title">
+          Sistema desactivado
+        </h3>
+
+        <p id="safety-description">
+          Movimiento desactivado.
         </p>
 
-    </main>
+      </div>
+
+    </section>
+
+    <p class="prototype-note">
+      NeuroLink · Dispositivo simulado
+    </p>
+
+  </main>
 
 
-    <!-- Navegación reutilizable -->
+  <!-- Navegación reutilizable -->
 
-    <nav id="bottom-navigation"
-         aria-label="Navegación principal"></nav>
+  <nav id="bottom-navigation" aria-label="Navegación principal"></nav>
 
 </body>
 

@@ -116,10 +116,6 @@ a.btn {
     color: var(--color-muted);
 }
 
-#login-feedback:empty {
-    display: none;
-}
-
 /* =========================
    PANTALLAS DE AUTENTICACIÓN
    ========================= */
@@ -714,4 +710,47 @@ a.btn {
 
     }
 
+}
+
+/* Adaptación responsive */
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+.app {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+
+    .app {
+        padding-inline: var(--space-md);
+    }
+
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-title {
+        font-size: 34px;
+    }
+
+}
+
+.large-text .grip-grid {
+    grid-template-columns: 1fr;
+}
+
+/* Accesibilidad durante la navegación por teclado */
+
+html {
+    scroll-padding-bottom: 140px;
+}
+
+:root.large-text {
+    scroll-padding-bottom: 160px;
 }

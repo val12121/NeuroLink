@@ -3,301 +3,279 @@
 
 <head>
 
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>NeuroLink - Ajustes</title>
+  <title>NeuroLink - Ajustes</title>
 
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/styles.css">
 
-    <script src="../js/preferences.js" defer></script>
-    <script src="../js/device.js" defer></script>
-    <script src="../js/guard.js" defer></script>
-    <script src="../js/history.js" defer></script>
-    <script src="../js/preferences.js" defer></script>
-    <script src="../js/navigation.js" defer></script>
-    <script src="../js/settings.js" defer></script>
+  <script src="../js/preferences.js" defer></script>
+  <script src="../js/device.js" defer></script>
+  <script src="../js/guard.js" defer></script>
+  <script src="../js/history.js" defer></script>
+  <script src="../js/preferences.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/settings.js" defer></script>
 
 </head>
 
 <body>
-  
-    <main class="app dashboard settings-screen">
+  <a href="#main-content" id="main-content"
+      tabindex="-1" class="skip-link">
+    Saltar al contenido principal
+  </a>
+  <main class="app dashboard settings-screen">
 
-        <header>
+    <header>
 
-            <h1>Ajustes</h1>
+      <h1>Ajustes</h1>
 
-            <p>Personaliza tu experiencia con NeuroLink.</p>
+      <p>Personaliza tu experiencia con NeuroLink.</p>
 
-        </header>
+    </header>
 
 
-        <!-- Perfil -->
+    <!-- Perfil -->
 
-        <section class="card profile-card">
+    <section class="card profile-card">
 
-            <div class="profile-avatar"
-                 id="profile-avatar"
-                 aria-hidden="true">
-                P
-            </div>
+      <div class="profile-avatar" id="profile-avatar" aria-hidden="true">
+        P
+      </div>
 
-            <div class="profile-information">
+      <div class="profile-information">
 
-                <h2 id="profile-name">Usuario</h2>
+        <h2 id="profile-name">Usuario</h2>
 
-                <p id="profile-email"></p>
+        <p id="profile-email"></p>
 
-                <span class="simulation-label">
-                    Cuenta de demostración
-                </span>
+        <span class="simulation-label">
+          Cuenta de demostración
+        </span>
 
-            </div>
+      </div>
 
-        </section>
+    </section>
 
 
-        <!-- Seguridad -->
+    <!-- Seguridad -->
 
-        <section class="settings-section">
+    <section class="settings-section">
 
-            <h2>Seguridad y control</h2>
+      <h2>Seguridad y control</h2>
 
-            <div class="card settings-card">
+      <div class="card settings-card">
 
-                <div class="settings-item">
+        <div class="settings-item">
 
-                    <div class="settings-item-content">
+          <div class="settings-item-content">
 
-                        <h3>Consentimiento informado</h3>
+            <h3>Consentimiento informado</h3>
 
-                        <p id="consent-status"
-                           role="status"></p>
+            <p id="consent-status" role="status"></p>
 
-                    </div>
+          </div>
 
-                </div>
+        </div>
 
-                <a href="consent.html"
-                   class="btn btn-secondary">
+        <a href="consent.html" class="btn btn-secondary">
 
-                    Revisar consentimiento
+          Revisar consentimiento
 
-                </a>
+        </a>
 
-                <div class="settings-divider"></div>
+        <div class="settings-divider"></div>
 
-                <div class="settings-item">
+        <div class="settings-item">
 
-                    <div class="settings-item-content">
+          <div class="settings-item-content">
 
-                        <h3>Conexión del implante</h3>
+            <h3>Conexión del implante</h3>
 
-                        <p id="implant-status"
-                           role="status"></p>
+            <p id="implant-status" role="status"></p>
 
-                    </div>
+          </div>
 
-                </div>
+        </div>
 
-                <button id="disconnect-button"
-                        class="btn btn-danger">
+        <button id="disconnect-button" class="btn btn-danger">
 
-                    Desactivar y desconectar
-
-                </button>
-
-                <div class="settings-divider"></div>
-
-                <button id="revoke-button"
-                        class="btn btn-secondary danger-text">
-
-                    Retirar consentimiento
-
-                </button>
-
-                <p class="card-description">
-
-                    Retirar el consentimiento deshabilitará
-                    inmediatamente el control neuronal.
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Accesibilidad -->
-
-        <section class="settings-section">
-
-            <h2>Accesibilidad</h2>
-
-            <div class="card settings-card">
-
-                <label class="switch-row">
-
-                    <span class="settings-item-content">
-
-                        <strong>Texto ampliado</strong>
-
-                        <span class="card-description">
-                            Mejora la legibilidad.
-                        </span>
-
-                    </span>
-
-                    <input type="checkbox"
-                           class="switch-input"
-                           id="large-text">
-
-                </label>
-
-                <div class="settings-divider"></div>
-
-                <label class="switch-row">
-
-                    <span class="settings-item-content">
-
-                        <strong>Alto contraste</strong>
-
-                        <span class="card-description">
-                            Mayor distinción visual.
-                        </span>
-
-                    </span>
-
-                    <input type="checkbox"
-                           class="switch-input"
-                           id="high-contrast">
-
-                </label>
-
-                <div class="settings-divider"></div>
-
-                <label class="switch-row">
-
-                    <span class="settings-item-content">
-
-                        <strong>Reducir movimiento</strong>
-
-                        <span class="card-description">
-                            Minimiza las animaciones.
-                        </span>
-
-                    </span>
-
-                    <input type="checkbox"
-                           class="switch-input"
-                           id="reduced-motion">
-
-                </label>
-
-            </div>
-
-        </section>
-
-
-        <!-- Privacidad -->
-
-        <section class="settings-section">
-
-            <h2>Privacidad y datos</h2>
-
-            <div class="card settings-card">
-
-                <h3>Almacenamiento local</h3>
-
-                <p class="card-description">
-
-                    Los ejercicios simulados se guardan
-                    únicamente en este navegador.
-
-                    NeuroLink no recoge señales neuronales
-                    reales ni información médica.
-
-                </p>
-
-                <div class="settings-divider"></div>
-
-                <p id="stored-records"
-                   class="card-description"></p>
-
-                <button id="delete-history"
-                        class="btn btn-secondary danger-text">
-
-                    Eliminar historial
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- Feedback -->
-
-        <div id="settings-feedback"
-             class="feedback-message"
-             role="status"></div>
-
-
-        <!-- Cerrar sesión -->
-
-        <button id="logout"
-                class="btn btn-secondary">
-
-            Cerrar sesión
+          Desactivar y desconectar
 
         </button>
 
+        <div class="settings-divider"></div>
 
-        <p class="prototype-note">
+        <button id="revoke-button" class="btn btn-secondary danger-text">
 
-            NeuroLink · Prototipo v1.0
+          Retirar consentimiento
+
+        </button>
+
+        <p class="card-description">
+
+          Retirar el consentimiento deshabilitará
+          inmediatamente el control neuronal.
 
         </p>
 
-    </main>
+      </div>
+
+    </section>
 
 
-    <!-- Diálogo reutilizable -->
+    <!-- Accesibilidad -->
 
-    <dialog id="settings-dialog"
-            class="confirmation-dialog"
-            aria-labelledby="confirmation-title"
-            aria-describedby="confirmation-description">
+    <section class="settings-section">
 
-        <h2 id="confirmation-title"></h2>
+      <h2>Accesibilidad</h2>
 
-        <p id="confirmation-description"></p>
+      <div class="card settings-card">
 
-        <button id="confirm-action"
-                class="btn btn-danger">
+        <label class="switch-row">
 
-            Confirmar
+          <span class="settings-item-content">
+
+            <strong>Texto ampliado</strong>
+
+            <span class="card-description">
+              Mejora la legibilidad.
+            </span>
+
+          </span>
+
+          <input type="checkbox" class="switch-input" id="large-text">
+
+        </label>
+
+        <div class="settings-divider"></div>
+
+        <label class="switch-row">
+
+          <span class="settings-item-content">
+
+            <strong>Alto contraste</strong>
+
+            <span class="card-description">
+              Mayor distinción visual.
+            </span>
+
+          </span>
+
+          <input type="checkbox" class="switch-input" id="high-contrast">
+
+        </label>
+
+        <div class="settings-divider"></div>
+
+        <label class="switch-row">
+
+          <span class="settings-item-content">
+
+            <strong>Reducir movimiento</strong>
+
+            <span class="card-description">
+              Minimiza las animaciones.
+            </span>
+
+          </span>
+
+          <input type="checkbox" class="switch-input" id="reduced-motion">
+
+        </label>
+
+      </div>
+
+    </section>
+
+
+    <!-- Privacidad -->
+
+    <section class="settings-section">
+
+      <h2>Privacidad y datos</h2>
+
+      <div class="card settings-card">
+
+        <h3>Almacenamiento local</h3>
+
+        <p class="card-description">
+
+          Los ejercicios simulados se guardan
+          únicamente en este navegador.
+
+          NeuroLink no recoge señales neuronales
+          reales ni información médica.
+
+        </p>
+
+        <div class="settings-divider"></div>
+
+        <p id="stored-records" class="card-description"></p>
+
+        <button id="delete-history" class="btn btn-secondary danger-text">
+
+          Eliminar historial
 
         </button>
 
-        <button id="cancel-action"
-                class="btn btn-secondary"
-                autofocus>
+      </div>
 
-            Cancelar
-
-        </button>
-
-    </dialog>
+    </section>
 
 
-    <nav id="bottom-navigation"
-         aria-label="Navegación principal"></nav>
+    <!-- Feedback -->
+
+    <div id="settings-feedback" class="feedback-message" role="status"></div>
+
+
+    <!-- Cerrar sesión -->
+
+    <button id="logout" class="btn btn-secondary">
+
+      Cerrar sesión
+
+    </button>
+
+
+    <p class="prototype-note">
+
+      NeuroLink · Prototipo v1.0
+
+    </p>
+
+  </main>
+
+
+  <!-- Diálogo reutilizable -->
+
+  <dialog id="settings-dialog" class="confirmation-dialog" aria-labelledby="confirmation-title"
+    aria-describedby="confirmation-description">
+
+    <h2 id="confirmation-title"></h2>
+
+    <p id="confirmation-description"></p>
+
+    <button id="confirm-action" class="btn btn-danger">
+
+      Confirmar
+
+    </button>
+
+    <button id="cancel-action" class="btn btn-secondary" autofocus>
+
+      Cancelar
+
+    </button>
+
+  </dialog>
+
+
+  <nav id="bottom-navigation" aria-label="Navegación principal"></nav>
 
 </body>
 
